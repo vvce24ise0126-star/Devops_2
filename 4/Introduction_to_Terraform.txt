@@ -1,0 +1,90 @@
+INTRODUCTION TO TERRAFORMInfrastructure as Code (IaC)
+1. What is Terraform?
+Terraform is an Infrastructure as Code (IaC) tool used to create, manage, and configure infrastructure
+automatically through configuration files instead of performing every task manually. It is developed by
+HashiCorp.
+In simple words, Terraform allows us to describe the infrastructure we need in code. Terraform reads the
+configuration and works with the selected infrastructure provider to create, update, or remove the required
+resources.
+2. Real-Time Example
+Suppose a college wants to set up a virtual server for its students. Without Terraform, an administrator may need
+to log in to a cloud platform, create a virtual machine, choose CPU and memory, configure networking, and
+allocate storage manually.
+With Terraform, the administrator writes a configuration file describing the required virtual machine, network,
+and storage. Terraform can then plan and apply those changes. This reduces repetitive manual work and helps
+create consistent infrastructure.
+3. Important Features of Terraform
+ Infrastructure as Code: Infrastructure is described using configuration files.  Automation: Terraform automates the creation, modification, and removal of supported resources.  Multi-provider support: Terraform works with providers such as AWS, Microsoft Azure, and Google Cloud.  Reusability: Configuration can be reused and organized into modules for different projects.  Consistency: The same configuration can be applied repeatedly to create a consistent setup.  Version control: Terraform files can be stored in Git so that changes can be tracked and reviewed.
+4. How Does Terraform Work?
+1. Write configuration: Create a .tf file, such as main.tf, and describe the infrastructure you require.
+2. Initialize: Run terraform init to initialize the working directory and install required providers.
+3. Validate: Run terraform validate to check whether the configuration is syntactically valid.
+4. Plan: Run terraform plan to preview the changes Terraform intends to make.
+5. Apply: Run terraform apply and approve the proposed changes to create or modify infrastructure.
+6. Destroy (when required): Run terraform destroy to remove infrastructure managed by the configuration.
+Review the plan carefully before confirming.
+Workflow: Configuration (.tf) → terraform init → terraform validate → terraform plan → terraform apply →
+Infrastructure
+5. Important Terraform Commands
+Command Purpose
+terraform init Initializes the working directory and downloads required
+providers.
+terraform fmt Formats Terraform configuration files consistently.
+terraform validate Checks the configuration for syntax and consistency
+errors.
+terraform plan Displays the proposed infrastructure changes.
+terraform apply Applies the planned changes after approval.
+terraform destroy Destroys resources managed by the Terraform
+configuration.
+terraform version Displays the installed Terraform version.
+6. Simple Terraform Program
+The following example uses Terraform's local provider to create a text file on the computer. It demonstrates the
+basic structure of a Terraform configuration without requiring a cloud account.
+File name: main.tf
+terraform {
+ required_providers {
+ local = {
+ source = "hashicorp/local"
+ version = "~> 2.5"
+ }
+ }
+}
+resource "local_file" "student" {
+ filename = "student.txt"
+ content = "Welcome to Terraform!"
+}
+Steps to execute the example:
+7. Create a new folder for the Terraform project.
+8. Save the configuration in that folder as main.tf.
+9. Open Command Prompt or a terminal in the project folder.
+10. Run terraform init.
+11. Run terraform plan to review the proposed action.
+12. Run terraform apply and type yes when prompted to approve.
+13. Check the folder for the newly created student.txt file.
+Expected result: Terraform creates a file named student.txt containing the text 'Welcome to Terraform!'. The
+local provider creates a file; it does not create a cloud virtual machine.
+7. Terraform vs. Docker
+Aspect Terraform Docker
+Main purpose Manages and provisions infrastructure. Packages and runs applications in
+containers.
+Typical use Creates virtual machines, networks, and
+other resources.
+Builds and runs containers for
+applications.
+Example Creating an Azure virtual machine. Running a Java application inside a
+container.
+8. Check Your Understanding – MCQs
+1. What is Terraform mainly used for?
+ A. Writing Java programs  B. Managing infrastructure using code  C. Designing websites
+2. Which command initializes a Terraform project?
+ A. terraform start  B. terraform init  C. terraform run
+3. Which command creates or modifies infrastructure?
+ A. terraform apply
+ B. terraform validate  C. terraform version
+Answer Key
+1. B 2. B 3. A
+9. Summary
+Terraform is an Infrastructure as Code tool that helps automate infrastructure provisioning and management.
+Users describe the required resources in configuration files, preview changes with terraform plan, and apply
+approved changes with terraform apply. It is widely used in DevOps workflows to make infrastructure setup
+repeatable, manageable, and consistent.

@@ -1,0 +1,16 @@
+FROM tomcat:latest
+COPY index.html /usr/local/tomcat/webapps/ROOT/
+1. docker build -t <imagename> .
+2. docker run -d --name <containername> -p 9092:80 <imagename>
+3. kubectl apply -f deployment.yml
+4. kubectl get deployments
+5. kubectl get pods
+6. kubectl apply -f service.yml
+7. kubectl scale deployment <imagename> --replicas=5
+8. kubectl get pods
+9. kubectl scale deployment <imagename> --replicas=2
+10. kubectl get pods
+11. kubectl delete pod <imagename_OF_newly_created_pods>
+12. kubectl get pods
+13. kubectl get endpoints <imagename>
+14. kubectl describe service <imagename>

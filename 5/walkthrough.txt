@@ -1,0 +1,2 @@
+Experiment 5: Container Orchestration and Scaling with Kubernetes
+ Deploy containerized applications onto a Kubernetes cluster using Deployment and Service manifests to manage automated scaling, load balancing, and high availability.

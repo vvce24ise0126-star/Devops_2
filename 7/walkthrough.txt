@@ -1,0 +1,11 @@
+1. Login to GitHub and create new repository and push the file to GitHub.
+2. Login to Jenkins and create a new item
+3. Select pipeline and create
+4. In trigger--> select GitHub hook trigger for GITSCM polling
+5. In pipeline, select pipeline script from SCM in definition, In SCM select Git and posts the repository URL and specify the branch and save this and apply
+6. Go to browser type pinggy.io, copy the command and paste it in command prompt it will generate payload
+7. Go to GitHub, in created repo go to settings then select Webhook
+8. In payload URL, paste the link that is generated in command prompt ( any one link) after the link type /github-webhook/
+9. In content type, select application/json and select send me everything in which events would you like to trigger this webhook and select add webhook.
+10. In your repo, go to AppTest.java and modify the program and save it
+11. Go to Jenkin, it starts to build the project, it should be success and pipeline should  

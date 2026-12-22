@@ -1,0 +1,87 @@
+This works very well when you have one or a few containers.
+
+But imagine a real application being accessed by thousands of users.
+
+You could manually start three Docker containers.
+
+But now several problems occur:
+Who creates the containers?
+What happens if one container crashes?
+How do users access the correct container?
+How do we distribute requests between containers?
+How do we increase the number of containers when demand increases?
+How do we reduce them when demand decreases?
+How do we maintain the application if a container fails?
+
+Managing all these operations manually becomes difficult.
+
+This is where Kubernetes is useful.
+
+What is Kubernetes?
+
+Kubernetes is a container orchestration platform.
+The word orchestration means coordinating and managing multiple containers automatically.
+
+Kubernetes can help with:
+Deploying applications
+Managing containers
+Maintaining multiple instances
+Scaling applications
+Service discovery
+Load balancing
+Self-healing
+Rolling updates
+High availability
+
+So instead of manually managing individual containers, you tell Kubernetes:
+
+"This is the application I want, and I want three instances of it."
+
+Kubernetes works continuously to maintain that desired state
+
+2. What is a Node?
+
+A Node is a machine that provides computing resources for running applications.
+
+A node can run:
+
+Pods
+Containers
+Networking components
+Kubernetes agents
+
+3. What is a Pod?
+
+A Pod is the smallest deployable unit in Kubernetes.
+
+For this experiment, think of a Pod as a wrapper around your application container.
+
+4. What is a Replica?
+
+A replica is another running instance of the same application.
+
+5. What is a Deployment?
+
+A Deployment manages a set of identical Pods.
+
+Instead of creating Pods manually, we create a Deployment.
+
+6. What is a Kubernetes Service?
+
+A Service provides a stable network endpoint for accessing Pods.
+
+7. Why is the Service important?
+
+The Service provides:
+Stable access
+Users don't need to know individual Pod IP addresses.
+Service discovery
+The Service identifies the Pods belonging to the application using labels.
+Load distribution
+Requests can be distributed among the available Pods.
+
+8. What is a Kubernetes Manifest?
+
+A manifest is a YAML file that describes what you want Kubernetes to create and how it should behave.
+
+deployment.yaml and service.yaml
